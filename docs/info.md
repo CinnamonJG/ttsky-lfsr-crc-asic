@@ -9,11 +9,11 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+A test to see the github workflows are working.
 
 ## How to test
 
-Explain how to use your project
+No way to test currently.
 
 ## External hardware
 
