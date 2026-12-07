@@ -37,6 +37,7 @@ Compiled with Icarus Verilog and verified with a native Verilog testbench and GT
 iverilog -g2012 -Wall -s shift_register_tb -o /tmp/shift_sim src/shift_register.v test/shift_register_tb.v
 vvp /tmp/shift_sim
 gtkwave /tmp/shift_register.vcd
+```
 
 ### Simulation Results
 
