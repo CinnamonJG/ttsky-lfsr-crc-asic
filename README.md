@@ -1,42 +1,62 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Configurable LFSR and CRC Hardware Engine
 
-# Tiny Tapeout Verilog Project Template
+## Project Overview
 
-- [Read the documentation for project](docs/info.md)
+This project aims to design, verify, and physically implement a configurable Linear Feedback Shift Register (LFSR) and Cyclic Redundancy Check (CRC) hardware engine using Verilog and the Tiny Tapeout SKY130 ASIC design flow.
 
-## What is Tiny Tapeout?
+The project is intended to develop practical experience in digital IC design, RTL development, hardware verification, and physical implementation.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Development Tools
 
-To learn more and get started, visit https://tinytapeout.com.
+- Fedora Linux
+- Visual Studio Code
+- Verilog
+- Icarus Verilog 13.0
+- GTKWave 3.3.128
+- Python 3.13
+- cocotb 2.1.0
+- Git and GitHub
+- Tiny Tapeout / SKY130
 
-## Set up your Verilog project
+## Development Roadmap
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+- [x] Configure local development environment
+- [x] Verify Tiny Tapeout starter simulation
+- [x] Implement 8-bit serial-in, parallel-out shift register
+- [x] Verify shift register using waveform simulation
+- [ ] Implement fixed-tap 8-bit LFSR
+- [ ] Implement seed loading and shift enable
+- [ ] Verify maximal-length 255-state sequence
+- [ ] Implement configurable feedback taps
+- [ ] Implement CRC functionality
+- [ ] Integrate with Tiny Tapeout interface
+- [ ] Complete automated cocotb verification
+- [ ] Perform synthesis and physical implementation
+- [ ] Verify timing, DRC, and LVS
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+## Current Implementation
 
-## Enable GitHub actions to build the results page
+### 8-Bit Shift Register
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+The shift register consists of eight rising-edge-triggered D flip-flops with a synchronous active-low reset. Data is shifted toward the most significant bit, with new serial data entering the least significant bit.
 
-## Resources
+The module has been compiled using Icarus Verilog and functionally verified using a native Verilog testbench and GTKWave.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+### Running the Shift Register Simulation
 
-## What next?
+```bash
+iverilog -g2012 -Wall -s shift_register_tb -o /tmp/shift_sim src/shift_register.v test/shift_register_tb.v
+vvp /tmp/shift_sim
+gtkwave /tmp/shift_register.vcd
+```
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+### Simulation Results
+
+![8-bit shift register simulation](docs/images/Shift_Register_Confirmation.png)
+
+The simulation demonstrates correct synchronous reset and
+serial shifting of the input sequence 10110011.
+
+## Project Status
+
+Currently in RTL development. The standalone shift register has been implemented and verified. LFSR feedback logic is the next development milestone. The custom design has not yet been integrated into the Tiny Tapeout top-level module.
