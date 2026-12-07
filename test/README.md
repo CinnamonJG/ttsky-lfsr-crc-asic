@@ -1,47 +1,62 @@
-# Sample testbench for a Tiny Tapeout project
+# Configurable LFSR and CRC Hardware Engine
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+## Project Overview
 
-## Setting up
+This project aims to design, verify, and physically implement a configurable Linear Feedback Shift Register (LFSR) and Cyclic Redundancy Check (CRC) hardware engine using Verilog and the Tiny Tapeout SKY130 ASIC design flow.
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+The project is intended to develop practical experience in digital IC design, RTL development, hardware verification, and physical implementation.
 
-## How to run
+## Development Tools
 
-To run the RTL simulation:
+- Fedora Linux
+- Visual Studio Code
+- Verilog
+- Icarus Verilog 13.0
+- GTKWave 3.3.128
+- Python 3.13
+- cocotb 2.1.0
+- Git and GitHub
+- Tiny Tapeout / SKY130
 
-```sh
-make -B
+## Development Roadmap
+
+- [x] Configure local development environment
+- [x] Verify Tiny Tapeout starter simulation
+- [x] Implement 8-bit serial-in, parallel-out shift register
+- [x] Verify shift register using waveform simulation
+- [ ] Implement fixed-tap 8-bit LFSR
+- [ ] Implement seed loading and shift enable
+- [ ] Verify maximal-length 255-state sequence
+- [ ] Implement configurable feedback taps
+- [ ] Implement CRC functionality
+- [ ] Integrate with Tiny Tapeout interface
+- [ ] Complete automated cocotb verification
+- [ ] Perform synthesis and physical implementation
+- [ ] Verify timing, DRC, and LVS
+
+## Current Implementation
+
+### 8-Bit Shift Register
+
+The shift register consists of eight rising-edge-triggered D flip-flops with a synchronous active-low reset. Data is shifted toward the most significant bit, with new serial data entering the least significant bit.
+
+The module has been compiled using Icarus Verilog and functionally verified using a native Verilog testbench and GTKWave.
+
+### Running the Shift Register Simulation
+
+```bash
+iverilog -g2012 -Wall -s shift_register_tb -o /tmp/shift_sim src/shift_register.v test/shift_register_tb.v
+vvp /tmp/shift_sim
+gtkwave /tmp/shift_register.vcd
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+### Simulation Results
 
-Then run:
+![8-bit shift register simulation](docs/images/Shift_Register_Confirmation.png)
 
-```sh
-make -B GATES=yes
-```
+The simulation demonstrates correct synchronous reset and
+serial shifting of the input sequence 10110011.
 
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
+## Project Status
 
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+Currently in RTL development. The standalone shift register has been implemented and verified. LFSR feedback logic is the next development milestone. The custom design has not yet been integrated into the Tiny Tapeout top-level module.
