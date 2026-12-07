@@ -3,7 +3,7 @@
 ## Project Overview
 This project designs, verifies, and hardens a configurable Linear Feedback Shift Register (LFSR) and Cyclic Redundancy Check (CRC) hardware engine in Verilog using the Tiny Tapeout SKY130 RTL-to-GDSII flow.
 
-The scope focuses on **RTL-to-GDSII physical design and verification**—producing a synthesized, placed-and-routed GDSII layout that passes sign-off checks rather than fabricating a physical chip or submitting to a shuttle run. It is built to develop practical skills in digital RTL design, simulation/verification, and open-source ASIC physical implementation.
+The scope focuses on **RTL-to-GDSII physical design and verification** producing a synthesized, placed-and-routed GDSII layout that passes sign-off checks rather than fabricating a physical chip or submitting to a shuttle run. It is built to develop practical skills in digital RTL design, simulation/verification, and open-source ASIC physical implementation.
 
 ## Development Tools
 - **OS & Editor:** Fedora Linux, Visual Studio Code
